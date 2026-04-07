@@ -1,0 +1,56 @@
+seed: 42
+device: auto
+
+experiment:
+  repeat_runs: 3
+  epsilon_sweep: [0.05, 0.1, 0.15, 0.2, 0.25]
+
+# Supported: mnist, cifar10
+data:
+  name: mnist
+  data_dir: ./data
+  train_subset: 12000
+  test_subset: 2000
+  batch_size: 128
+
+model:
+  num_classes: 10
+
+train:
+  epochs: 3
+  lr: 0.001
+
+attack:
+  fgsm_epsilon: 0.2
+  pgd_epsilon: 0.2
+  pgd_step_size: 0.03
+  pgd_steps: 7
+  deepfool_steps: 20
+  cw_steps: 40
+  cw_step_size: 0.01
+  enable_deepfool: true
+  enable_cw: true
+  enable_autoattack: false
+
+poisoning:
+  label_flip_fraction: 0.1
+
+defense:
+  adversarial_training: true
+  confidence_threshold: 0.55
+
+calibration:
+  temperature: 1.0
+
+scoring:
+  robustness_weight: 0.45
+  extraction_weight: 0.35
+  detection_weight: 0.20
+
+extraction:
+  query_limit: 5000
+  query_sweep: [1000, 5000, 10000]
+
+output:
+  results_dir: ./results
+  checkpoint_dir: ./checkpoints
